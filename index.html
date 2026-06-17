@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title> tenho interesse em saber do que você prefere</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f0f14;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: #1c1c25;
+            padding: 20px;
+            margin: 15px auto;
+            width: 320px;
+            border-radius: 12px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option {
+            background: #2a2a38;
+            color: white;
+        }
+
+        .option:hover {
+            background: #3a3a50;
+        }
+
+        .confirm {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .adjust {
+            background: #c62828;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📅 SÓ POR ENCARGO DE CONSCIÊNCIA</h2>
+<p>Selecione suas preferências abaixo</p>
+
+<div id="step1" class="card">
+    <p>Dia da semana bom date para voce:</p>
+
+    <button class="option" onclick="setDay('Segunda')">Segunda</button>
+    <button class="option" onclick="setDay('Terça')">Terça</button>
+    <button class="option" onclick="setDay('Quarta')">Quarta</button>
+    <button class="option" onclick="setDay('Quinta')">Quinta</button>
+    <button class="option" onclick="setDay('Sexta')">Sexta</button>
+    <button class="option" onclick="setDay('Final de semana')">Final de semana</button>
+</div>
+
+<div id="step2" class="card" style="display:none;">
+    <p>Horário:</p>
+
+    <button class="option" onclick="setTime('Manhã')">Manhã</button>
+    <button class="option" onclick="setTime('Tarde')">Tarde</button>
+    <button class="option" onclick="setTime('Noite')">Noite</button>
+</div>
+
+<div id="step3" class="card" style="display:none;">
+    <p>Tipo de atividade:</p>
+
+    <button class="option" onclick="setType('Café')">Café</button>
+    <button class="option" onclick="setType('Restaurante')">Restaurante</button>
+    <button class="option" onclick="setType('Passeio')">Passeio</button>
+    <button class="option" onclick="setType('Cinema')">Cinema</button>
+</div>
+
+<div id="result" class="card" style="display:none;"></div>
+
+<script>
+    let day = "";
+    let time = "";
+    let type = "";
+
+    function setDay(value) {
+        day = value;
+        document.getElementById("step1").style.display = "none";
+        document.getElementById("step2").style.display = "block";
+    }
+
+    function setTime(value) {
+        time = value;
+        document.getElementById("step2").style.display = "none";
+        document.getElementById("step3").style.display = "block";
+    }
+
+    function setType(value) {
+        type = value;
+        document.getElementById("step3").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        document.getElementById("result").innerHTML = `
+        <h3>📊 Sugestão gerada</h3>
+        <p>Dia: ${day}</p>
+        <p>Horário: ${time}</p>
+        <p>Atividade: ${type}</p>
+
+        <hr>
+
+        <p>podemos marcar um encontro nesse dia, com essa atividade e no mesmo turno</p>
+
+        <button class="confirm" onclick="final()">Confirmar</button>
+        <button class="adjust" onclick="location.reload()">Ajustar</button>
+    `;
+    }
+
+    function final() {
+        document.body.innerHTML = `
+        <h2>✔ Agendamento registrado</h2>
+        <p>Sua disponibilidade foi registrada no sistema.</p>
+
+        <br><br>
+
+        <h3>Mensagem final:</h3>
+        <p>
+        bom encontro seus lidos ou não .
+        </p>
+    `;
+    }
+</script>
+
+</body>
+</html>
